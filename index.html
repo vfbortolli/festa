@@ -750,6 +750,7 @@
                 </div>
             </div>
             <a class="btn-link" href="#atracoes">Explore a festa <span aria-hidden="true">↓</span></a>
+            <a class="btn-link" href="#checklist">Ir para o checklist <span aria-hidden="true">↓</span></a>
         </div>
     </header>
 
@@ -909,7 +910,7 @@
 
     <section aria-label="Checklist da organização">
         <div class="container">
-            <details class="event-checklist">
+            <details class="event-checklist" id="checklist">
                 <summary>Checklist da organização (abrir)</summary>
                 <p class="checklist-progress">Concluído: <span id="checklist-pct">0%</span></p>
                 <div class="checklist-grid">
@@ -1032,6 +1033,11 @@
 
         const checklistItens = document.querySelectorAll('.event-checklist input[type="checkbox"]');
         const checklistProgresso = document.querySelector('#checklist-pct');
+        const checklist = document.querySelector('#checklist');
+
+        document.querySelector('a[href="#checklist"]').addEventListener('click', () => {
+            checklist.open = true;
+        });
 
         function atualizarProgressoChecklist() {
             const concluidos = [...checklistItens].filter(item => item.checked).length;
