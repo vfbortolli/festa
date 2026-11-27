@@ -558,6 +558,12 @@
             color: var(--muted);
         }
 
+        .checklist-save-status {
+            margin: -10px 0 18px;
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+
         .checklist-progress span {
             color: var(--gold-light);
             font-weight: 700;
@@ -913,6 +919,7 @@
             <details class="event-checklist" id="checklist">
                 <summary>Checklist da organização (abrir)</summary>
                 <p class="checklist-progress">Concluído: <span id="checklist-pct">0%</span></p>
+                <p class="checklist-save-status" id="checklist-save-status" role="status">As marcações são salvas automaticamente neste navegador.</p>
                 <div class="checklist-grid">
                     <fieldset class="checklist-card">
                         <legend>Compras</legend>
@@ -1033,7 +1040,15 @@
 
         const checklistItens = document.querySelectorAll('.event-checklist input[type="checkbox"]');
         const checklistProgresso = document.querySelector('#checklist-pct');
+        const checklistStatusSalvamento = document.querySelector('#checklist-save-status');
         const checklist = document.querySelector('#checklist');
+        const chaveChecklist = 'festa-checklist-organizacao';
+
+        function obterChaveItemChecklist(item) {
+            const categoria = item.closest('fieldset').querySelector('legend').textContent.trim();
+            const descricao = item.parentElement.textContent.trim();
+            return `${categoria}:${descricao}`;
+        }
 
         document.querySelector('a[href="#checklist"]').addEventListener('click', () => {
             checklist.open = true;
@@ -1044,7 +1059,45 @@
             checklistProgresso.textContent = `${Math.round(concluidos / checklistItens.length * 100)}%`;
         }
 
-        checklistItens.forEach(item => item.addEventListener('change', atualizarProgressoChecklist));
+        function carregarChecklist() {
+            try {
+                const salvo = localStorage.getItem(chaveChecklist);
+                if (!salvo) return;
+
+                const estado = JSON.parse(salvo);
+                if (!estado || typeof estado !== 'object' || Array.isArray(estado)) {
+                    throw new Error('O formato das marcações salvas é inválido.');
+                }
+
+                checklistItens.forEach(item => {
+                    const marcado = estado[obterChaveItemChecklist(item)];
+                    if (typeof marcado === 'boolean') item.checked = marcado;
+                });
+            } catch (erro) {
+                console.error('Não foi possível carregar as marcações do checklist.', erro);
+                checklistStatusSalvamento.textContent = 'Não foi possível carregar as marcações salvas neste navegador.';
+            }
+        }
+
+        function salvarChecklist() {
+            const estado = Object.fromEntries(
+                [...checklistItens].map(item => [obterChaveItemChecklist(item), item.checked])
+            );
+
+            try {
+                localStorage.setItem(chaveChecklist, JSON.stringify(estado));
+                checklistStatusSalvamento.textContent = 'Checklist salvo automaticamente neste navegador.';
+            } catch (erro) {
+                console.error('Não foi possível salvar as marcações do checklist.', erro);
+                checklistStatusSalvamento.textContent = 'Não foi possível salvar as marcações neste navegador.';
+            }
+        }
+
+        carregarChecklist();
+        checklistItens.forEach(item => item.addEventListener('change', () => {
+            salvarChecklist();
+            atualizarProgressoChecklist();
+        }));
         atualizarProgressoChecklist();
 
         async function carregarGaleria() {
