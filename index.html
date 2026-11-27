@@ -530,6 +530,74 @@
             font-size: 0.85rem;
         }
 
+        .event-checklist {
+            padding: 18px 22px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--surface);
+            text-align: left;
+        }
+
+        .event-checklist summary {
+            color: var(--gold-light);
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .event-checklist summary:focus-visible {
+            outline: 2px solid var(--gold-light);
+            outline-offset: 4px;
+        }
+
+        .event-checklist[open] summary {
+            margin-bottom: 20px;
+        }
+
+        .checklist-progress {
+            margin-bottom: 18px;
+            color: var(--muted);
+        }
+
+        .checklist-progress span {
+            color: var(--gold-light);
+            font-weight: 700;
+        }
+
+        .checklist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+            gap: 14px;
+        }
+
+        .checklist-card {
+            min-width: 0;
+            padding: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+        }
+
+        .checklist-card legend {
+            padding: 0 6px;
+            color: var(--gold-light);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+        }
+
+        .checklist-card label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 7px 0;
+            color: #ddd7cc;
+            cursor: pointer;
+        }
+
+        .checklist-card input {
+            flex: 0 0 auto;
+            margin-top: 6px;
+            accent-color: var(--gold);
+        }
+
         footer {
             padding: 32px 0;
             border-top: 1px solid var(--line);
@@ -779,15 +847,15 @@
                 </div>
                 <div class="finance-card">
                     <p>Despesas pagas</p>
-                    <strong>R$ 3.113,62</strong>
+                    <strong>R$ 3.794,88</strong>
                 </div>
                 <div class="finance-card">
                     <p>Despesas a pagar</p>
-                    <strong>R$ 4.758,88</strong>
+                    <strong>R$ 4.077,62</strong>
                 </div>
                 <div class="finance-card">
                     <p>Saldo atual</p>
-                    <strong>R$ 5.286,38</strong>
+                    <strong>R$ 4.605,12</strong>
                     <p>Arrecadado menos despesas pagas</p>
                 </div>
                 <div class="finance-card">
@@ -806,6 +874,10 @@
                         <li><span>Camarão <a href="contabilidade/comidas-camarao.jpeg" data-comprovante="Comprovante de pagamento do camarão" aria-label="Ver comprovante do camarão">Ver comprovante</a></span><strong>R$ 348,00</strong></li>
                         <li><span>Descartáveis — Vila Copos <a href="contabilidade/vilacopos.jpeg" data-comprovante="Comprovante de pagamento dos descartáveis na Vila Copos" aria-label="Ver comprovante dos descartáveis na Vila Copos">Ver comprovante</a></span><strong>R$ 108,44</strong></li>
                         <li><span>Mercado — Assaí <a href="contabilidade/assai.jpeg" data-comprovante="Comprovante de pagamento do mercado no Assaí" aria-label="Ver comprovante do mercado no Assaí">Ver comprovante</a></span><strong>R$ 482,68</strong></li>
+                        <li><span>Frios <a href="contabilidade/frios.jpeg" data-comprovante="Comprovante da compra de frios" aria-label="Ver comprovante da compra de frios">Ver comprovante</a></span><strong>R$ 225,95</strong></li>
+                        <li><span>Hortifruti <a href="contabilidade/hortifruti.jpeg" data-comprovante="Comprovante da compra de hortifruti" aria-label="Ver comprovante da compra de hortifruti">Ver comprovante</a></span><strong>R$ 105,53</strong></li>
+                        <li><span>Tortas — 1ª compra <a href="contabilidade/tortas-1.jpeg" data-comprovante="Comprovante da primeira compra de tortas" aria-label="Ver comprovante da primeira compra de tortas">Ver comprovante</a></span><strong>R$ 300,23</strong></li>
+                        <li><span>Tortas — 2ª compra <a href="contabilidade/tortas-2.jpeg" data-comprovante="Comprovante da segunda compra de tortas" aria-label="Ver comprovante da segunda compra de tortas">Ver comprovante</a></span><strong>R$ 49,55</strong></li>
                     </ul>
                 </div>
                 <div class="menu-info">
@@ -816,7 +888,7 @@
                         <li><span>Garçom</span><strong>R$ 500,00</strong></li>
                         <li><span>Barman — 2ª parcela, prevista para 26/11/2026</span><strong>R$ 700,00</strong></li>
                         <li><span>Descartáveis</span><strong>R$ 191,56</strong></li>
-                        <li><span>Mercado</span><strong>R$ 1.517,32</strong></li>
+                        <li><span>Mercado</span><strong>R$ 836,06</strong></li>
                         <li><span>Bebidas — água, refrigerante e suco</span><strong>R$ 300,00</strong></li>
                     </ul>
                 </div>
@@ -832,6 +904,50 @@
             <p class="section-lead">Reviva os momentos especiais da nossa festa!</p>
             <div class="gallery-grid" id="galeria-fotos" aria-label="Galeria de fotos da festa"></div>
             <p class="gallery-status" id="status-galeria" role="status" hidden></p>
+        </div>
+    </section>
+
+    <section aria-label="Checklist da organização">
+        <div class="container">
+            <details class="event-checklist">
+                <summary>Checklist da organização (abrir)</summary>
+                <p class="checklist-progress">Concluído: <span id="checklist-pct">0%</span></p>
+                <div class="checklist-grid">
+                    <fieldset class="checklist-card">
+                        <legend>Compras</legend>
+                        <label><input type="checkbox"> Água</label>
+                        <label><input type="checkbox"> Refrigerante</label>
+                        <label><input type="checkbox"> Suco</label>
+                        <label><input type="checkbox"> Gelo</label>
+                        <label><input type="checkbox"> 700 g de azeitonas</label>
+                        <label><input type="checkbox"> 1,2 kg de torradas</label>
+                        <label><input type="checkbox"> 1,5 kg de banana-da-terra</label>
+                        <label><input type="checkbox"> 3 maços de coentro</label>
+                        <label><input type="checkbox"> 4 a 5 maços de cheiro-verde</label>
+                    </fieldset>
+                    <fieldset class="checklist-card">
+                        <legend>Retiradas</legend>
+                        <label><input type="checkbox"> Buscar patê de gorgonzola na Maria Angela</label>
+                        <label><input type="checkbox"> Levar tábuas para montagem</label>
+                        <label><input type="checkbox"> Cesta para torradas</label>
+                    </fieldset>
+                    <fieldset class="checklist-card">
+                        <legend>Preparação</legend>
+                        <label><input type="checkbox"> Montar patê de catupiry com geleia</label>
+                        <label><input type="checkbox"> Organizar patê de gorgonzola</label>
+                        <label><input type="checkbox"> Finalizar escondidinho</label>
+                        <label><input type="checkbox"> Montar tábuas de frios</label>
+                        <label><input type="checkbox"> Organizar torradas na cesta</label>
+                        <label><input type="checkbox"> Finalizar bobó (17h)</label>
+                    </fieldset>
+                    <fieldset class="checklist-card">
+                        <legend>Finalização</legend>
+                        <label><input type="checkbox"> Montar a mesa principal</label>
+                        <label><input type="checkbox"> Conferir bebidas geladas</label>
+                        <label><input type="checkbox"> Tirar fotos e postar a mesa</label>
+                    </fieldset>
+                </div>
+            </details>
         </div>
     </section>
     </main>
@@ -913,6 +1029,17 @@
                 abrirImagem(link.href, link.dataset.comprovante);
             });
         });
+
+        const checklistItens = document.querySelectorAll('.event-checklist input[type="checkbox"]');
+        const checklistProgresso = document.querySelector('#checklist-pct');
+
+        function atualizarProgressoChecklist() {
+            const concluidos = [...checklistItens].filter(item => item.checked).length;
+            checklistProgresso.textContent = `${Math.round(concluidos / checklistItens.length * 100)}%`;
+        }
+
+        checklistItens.forEach(item => item.addEventListener('change', atualizarProgressoChecklist));
+        atualizarProgressoChecklist();
 
         async function carregarGaleria() {
             const galeria = document.querySelector('#galeria-fotos');
